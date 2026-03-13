@@ -1,0 +1,225 @@
+/* General Body & Headings */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  margin: 20px;
+}
+
+h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+/* Top Panel */
+.top-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.top-panel input {
+  width: 300px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  border-radius: 15px;
+  border: none;
+  background: #e4e6eb;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-btn:hover {
+  background: #d0d3d9;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  table-layout: auto;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+/* ID column */
+.table th:first-child,
+.table td:first-child {
+  width: 50px;
+}
+
+/* Description */
+td.description {
+  max-width: 250px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Status & Priority */
+td.status,
+td.priority,
+td.due-date {
+  white-space: nowrap;
+}
+
+/* Priority Badges */
+.badge {
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.badge.high { background: #e74c3c; color: black;font-size: 12px;}
+.badge.medium { background: #e67e22; color: black;font-size: 12px;}
+.badge.low { background: #27ae60; color: black;font-size: 12px;}
+
+/* Status badges */
+.status-open {
+  background: #3498db;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 15px;
+}
+
+.status-progress {
+  background: #f1c40f;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 15px;
+}
+
+.status-completed {
+  background: #2ecc71;
+  color:black;
+  padding: 5px 10px;
+  border-radius: 15px;
+}
+
+/* ACTIONS COLUMN (FIXED) */
+td.actions {
+  width: 140px;       /* proper column width */
+  padding: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+/* Button container */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;           /* small gap between buttons */
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 5px;   /* smaller buttons */
+  min-width: 55px;
+  font-size: 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Edit */
+.edit-btn {
+  background: #28a745;
+  color: white;
+}
+
+.edit-btn:hover {
+  background: #1e7e34;
+}
+
+/* Delete */
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Export Button */
+.export-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Overdue */
+.overdue {
+  color: red;
+  font-weight: bold;
+}
+
+/* Remove underline from links */
+a {
+  text-decoration: none;
+}
+th {
+  background:#f3f4f6;
+  font-weight:600;
+}
+/* Responsive table container */
+.table-container{
+  width:100%;
+  overflow-x:auto;
+}

@@ -1,0 +1,69 @@
+<h2>Dashboard</h2>
+
+<div class="stats-container">
+
+  <div class="card card-total">
+    <h3>Total Issues</h3>
+    <p>{{ totalIssues }}</p>
+  </div>
+
+  <div class="card card-open">
+    <h3>Open</h3>
+    <p>{{ openIssues }}</p>
+  </div>
+
+  <div class="card card-progress">
+    <h3>In Progress</h3>
+    <p>{{ inProgressIssues }}</p>
+  </div>
+
+  <div class="card card-completed">
+    <h3>Completed</h3>
+    <p>{{ completedIssues }}</p>
+  </div>
+
+</div>
+
+<h3>Recent Issues</h3>
+
+<table class="issues-table">
+
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Priority</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let issue of issues">
+
+      <td>{{ issue.title }}</td>
+
+      <td>
+        <span class="badge"
+        [ngClass]="{
+          'status-open': issue.status === 'Open',
+          'status-progress': issue.status === 'In Progress',
+          'status-completed': issue.status === 'Completed'
+        }">
+        {{ issue.status }}
+        </span>
+      </td>
+
+      <td>
+        <span class="badge"
+        [ngClass]="{
+          'priority-high': issue.priority === 'High',
+          'priority-medium': issue.priority === 'Medium',
+          'priority-low': issue.priority === 'Low'
+        }">
+        {{ issue.priority }}
+        </span>
+      </td>
+
+    </tr>
+  </tbody>
+
+</table>

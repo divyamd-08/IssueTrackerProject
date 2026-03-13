@@ -1,0 +1,76 @@
+<h2>Issue List</h2>
+<button class="export-btn" (click)="exportToExcel()">Export to Excel</button>
+
+<div class="top-panel">
+  <!-- Search -->
+  <input
+    type="text"
+    placeholder="Search by title, status, assignee, or priority..."
+    (input)="onSearch($event.target.value)"
+  />
+
+  <!-- Filters -->
+  <div class="filters">
+    <strong>Status:</strong>
+    <button class="filter-btn" (click)="setFilter('status','Open')">Open</button>
+    <button class="filter-btn" (click)="setFilter('status','In Progress')">In Progress</button>
+    <button class="filter-btn" (click)="setFilter('status','Completed')">Completed</button>
+    <button class="filter-btn" (click)="clearFilter('status')">All</button>
+
+    <strong>Priority:</strong>
+    <button class="filter-btn" (click)="setFilter('priority','High')">High</button>
+    <button class="filter-btn" (click)="setFilter('priority','Medium')">Medium</button>
+    <button class="filter-btn" (click)="setFilter('priority','Low')">Low</button>
+    <button class="filter-btn" (click)="clearFilter('priority')">All</button>
+  </div>
+</div>
+
+<div class="table-container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Assigned To</th>
+        <th>Priority</th>
+        <th>Due Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let issue of paginatedIssues">
+        <td>{{ issue.id }}</td>
+        <td [innerHTML]="highlight(issue.title)"></td>
+        <td class="description" [innerHTML]="highlight(issue.description)"></td>
+        <td class="status">
+          <span [ngClass]="getStatusClass(issue.status)">
+            {{ issue.status }}
+          </span>
+        </td>
+        <td [innerHTML]="highlight(issue.assignedTo)"></td>
+        <td class="priority">
+          <span class="badge" [ngClass]="statusClass(issue.priority)">
+            {{ issue.priority }}
+          </span>
+        </td>
+        <td class="due-date" [ngClass]="isOverdue(issue.dueDate) ? 'overdue' : ''">
+          {{ issue.dueDate | date:'yyyy-MM-dd' }}
+        </td>
+        <td class="actions">
+          <div class="action-buttons">
+            <a [routerLink]="['/edit', issue.id]" class="btn edit-btn">Edit</a>
+            <button class="btn delete-btn" (click)="deleteIssue(issue.id)">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination">
+  <button (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">Previous</button>
+  <span>Page {{ currentPage }}</span>
+  <button (click)="currentPage = currentPage + 1" [disabled]="currentPage * itemsPerPage >= filteredIssues.length">Next</button>
+</div>

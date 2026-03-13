@@ -1,0 +1,30 @@
+<h2>Edit Issue</h2>
+
+<form (ngSubmit)="updateIssue()">
+
+<label>Title</label>
+<input type="text" [(ngModel)]="issue.title" name="title">
+
+<label>Description</label>
+<textarea [(ngModel)]="issue.description" name="description"></textarea>
+
+<label>Assigned To</label>
+<input type="text" [(ngModel)]="issue.assignedTo" name="assignedTo">
+
+<label>Status</label>
+<select [(ngModel)]="issue.status" name="status">
+<option>Open</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+
+<label>Priority</label>
+<select [(ngModel)]="issue.priority" name="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<button type="submit">Update Issue</button>
+
+</form>

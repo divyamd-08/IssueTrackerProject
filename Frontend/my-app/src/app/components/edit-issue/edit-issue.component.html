@@ -1,0 +1,38 @@
+<h2>Edit Issue</h2>
+
+<div class="form-container">
+
+  <label>Title</label>
+  <input type="text" [(ngModel)]="issue.title">
+
+  <label>Status</label>
+  <select [(ngModel)]="issue.status">
+    <option>Open</option>
+    <option>In Progress</option>
+    <option>Completed</option>
+  </select>
+
+  <label>Assign Developer</label>
+  <select [(ngModel)]="issue.assignedTo">
+     <option *ngFor="let dev of developers" [value]="dev">
+      {{dev}}
+     </option>
+  </select>
+
+  <label>Priority</label>
+  <select [(ngModel)]="issue.priority">
+    <option>High</option>
+    <option>Medium</option>
+    <option>Low</option>
+  </select>
+
+<label>Due Date</label>
+<input
+type="date"
+[(ngModel)]="issue.dueDate"
+name="dueDate"
+/>
+
+  <button class="update-btn" (click)="updateIssue()">Update Issue</button>
+
+</div>

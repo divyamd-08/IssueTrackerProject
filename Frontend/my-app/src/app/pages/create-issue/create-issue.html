@@ -1,0 +1,46 @@
+<div class="create-container">
+
+  <form class="issue-form" (ngSubmit)="createIssue()" #issueForm="ngForm">
+
+    <h2>Create Issue</h2>
+
+    <label>Title</label>
+    <input type="text" [(ngModel)]="issue.title" name="title" required>
+
+    <label>Description</label>
+    <textarea [(ngModel)]="issue.description" name="description"></textarea>
+
+    <label>Assign Developer</label>
+    <select [(ngModel)]="issue.assignedTo" name="assignedTo">
+      <option value="">Select Developer</option>
+      <option *ngFor="let dev of developers" [value]="dev">
+        {{dev}}
+      </option>
+    </select>
+
+    <label>Status</label>
+    <select [(ngModel)]="issue.status" name="status">
+      <option>Open</option>
+      <option>In Progress</option>
+      <option>Completed</option>
+    </select>
+
+    <label>Priority</label>
+    <select [(ngModel)]="issue.priority" name="priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <label>Due Date</label>
+    <input
+      type="date"
+      [(ngModel)]="issue.dueDate"
+      name="dueDate"
+    />
+
+    <button type="submit">Create Issue</button>
+
+  </form>
+
+</div>

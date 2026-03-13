@@ -1,0 +1,66 @@
+/* Page center container */
+.create-container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding: 20px;
+  box-sizing:border-box;
+}
+
+/* Form card */
+.issue-form{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  max-width:420px;
+  gap:12px;
+  background:white;
+  padding:30px;
+  border-radius:8px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.issue-form h2{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+/* Inputs */
+input, textarea, select{
+  padding:8px;
+  border:1px solid #ccc;
+  border-radius:5px;
+  font-size:14px;
+  width:100%;
+  box-sizing:border-box;
+}
+
+textarea{
+  min-height:80px;
+  resize:vertical;
+}
+
+/* Button */
+button{
+  margin-top:10px;
+  padding:10px;
+  background:#007bff;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+button:hover{
+  background:#0056b3;
+}
+
+/* Mobile responsive */
+@media (max-width:500px){
+  .issue-form{
+    max-width:100%;
+  }
+}
